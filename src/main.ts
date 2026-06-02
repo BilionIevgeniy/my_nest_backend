@@ -5,7 +5,13 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   // Enable CORS
   app.enableCors({
-    origin: ['http://localhost:4200', 'https://ievgenbilion.developerakademie.net', 'https://ievgenbilion.github.io'], // Specify the exact origin of your frontend
+    origin: [
+      'http://localhost:4200',
+      'https://ievgenbilion.developerakademie.net',
+      'https://ievgenbilion.github.io',
+      'https://da-portfolio-website.vercel.app',
+      'https://ievgenbilion.de',
+    ], // Specify the exact origin of your frontend
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE', // Allowed HTTP methods
     credentials: true, // Allow cookies, authorization headers, etc. (if needed)
   });

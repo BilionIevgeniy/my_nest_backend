@@ -11,6 +11,7 @@ async function bootstrap() {
       'https://ievgenbilion.github.io',
       'https://da-portfolio-website.vercel.app',
       'https://ievgenbilion.de',
+      'https://www.ievgenbilion.de',
     ], // Specify the exact origin of your frontend
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE', // Allowed HTTP methods
     credentials: true, // Allow cookies, authorization headers, etc. (if needed)

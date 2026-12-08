@@ -4,7 +4,7 @@ import { GoogleSpreadsheet } from 'google-spreadsheet';
 import { JWT } from 'google-auth-library'; // Import JWT for authorization
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { Cache } from 'cache-manager';
-import googleConfig from 'src/config/google.config';
+import googleConfig from '../config/google.config';
 
 @Injectable()
 export class TranslationsService {

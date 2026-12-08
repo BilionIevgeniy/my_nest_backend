@@ -4,7 +4,7 @@ import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TranslationsModule } from './translations/translations.module';
-import { MailModule } from 'src/mail/mail.module';
+import { MailModule } from './mail/mail.module';
 
 @Module({
   imports: [

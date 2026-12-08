@@ -1,35 +1,15 @@
 import { Injectable, InternalServerErrorException, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-// import * as nodemailer from 'nodemailer';
 import { SendContactFormDto } from './dto/send-contact-form.dto';
 import { Resend } from 'resend';
 
 @Injectable()
 export class MailService {
   private readonly logger = new Logger(MailService.name);
-  // private transporter: nodemailer.Transporter;
   private resend: Resend;
   constructor(private configService: ConfigService) {
     this.resend = new Resend(this.configService.get<string>('RESEND_API_KEY'));
     this.logger.log('✅ Resend client initialized');
-    // Initialize Gmail SMTP transport
-    // this.transporter = nodemailer.createTransport({
-    //   host: 'smtp.gmail.com',
-    //   port: 587,
-    //   secure: false, // true for port 465, false for other ports
-    //   connectionTimeout: 10000,
-    //   auth: {
-    //     user: this.configService.get<string>('SMTP_USER'),
-    //     pass: this.configService.get<string>('SMTP_PASS'),
-    //   },
-    // });
-    // this.transporter.verify((error) => {
-    //   if (error) {
-    //     this.logger.error('SMTP connection failed:', error.message);
-    //   } else {
-    //     this.logger.log('✅ SMTP connection established');
-    //   }
-    // });
   }
 
   async sendContactEmail(dto: SendContactFormDto): Promise<{ success: boolean; message: string }> {
@@ -51,13 +31,6 @@ export class MailService {
     try {
       this.logger.log(`Attempting to send email from ${email}...`);
 
-      // await this.transporter.sendMail({
-      //   from: `"Portfolio Contact Form" <${this.configService.get<string>('SMTP_USER')}>`,
-      //   to: receiver,
-      //   subject: `📩 New email from ${name}`,
-      //   replyTo: email,
-      //   html: htmlContent,
-      // });
       const { error } = await this.resend.emails.send({
         from: 'Portfolio <onboarding@resend.dev>',
         to: receiver,

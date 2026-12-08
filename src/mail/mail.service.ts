@@ -2,6 +2,7 @@ import { Injectable, InternalServerErrorException, Logger } from '@nestjs/common
 import { ConfigService } from '@nestjs/config';
 import { SendContactFormDto } from './dto/send-contact-form.dto';
 import { Resend } from 'resend';
+import { escapeHtml } from './escape-html';
 
 @Injectable()
 export class MailService {
@@ -19,12 +20,12 @@ export class MailService {
     // Build HTML email structure
     const htmlContent = `
       <h2>📩 New message from portfolio contact form</h2>
-      <p><b>Sender name:</b> ${name}</p>
-      <p><b>Sender email:</b> ${email}</p>
+      <p><b>Sender name:</b> ${escapeHtml(name)}</p>
+      <p><b>Sender email:</b> ${escapeHtml(email)}</p>
       <br />
       <p><b>Message:</b></p>
       <div style="padding: 15px; background-color: #f5f5f5; border-radius: 5px; border-left: 4px solid #007bff;">
-        ${message.replace(/\n/g, '<br />')}
+        ${escapeHtml(message).replace(/\r?\n/g, '<br />')}
       </div>
     `;
 
@@ -47,7 +48,7 @@ export class MailService {
       this.logger.log(`Email from ${email} successfully delivered.`);
       return { success: true, message: 'Email successfully sent!' };
     } catch (error: unknown) {
-      this.logger.error('Error sending email via Nodemailer:', error instanceof Error ? error.message : error);
+      this.logger.error('Error sending email via Resend:', error instanceof Error ? error.message : error);
       throw new InternalServerErrorException('Failed to send email. Please try again later.');
     }
   }

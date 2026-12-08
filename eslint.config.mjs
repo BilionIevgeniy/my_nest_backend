@@ -16,7 +16,6 @@ export default tseslint.config(
       sourceType: 'module', // Используем ES-модули (NestJS по умолчанию использует ESM или CommonJS, но для .mjs лучше module)
       globals: {
         ...globals.node, // NestJS - это Node.js проект
-        // ...globals.jest, // Добавь, если используешь Jest и нужны его глобальные переменные в тестах
       },
       parserOptions: {
         project: true, // Искать tsconfig.json автоматически
